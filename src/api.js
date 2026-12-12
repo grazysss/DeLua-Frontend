@@ -4,9 +4,10 @@ const api = axios.create({ baseURL: import.meta.env.VITE_API_URL });
 
 // Antes de cada chamada, anexa o token guardado no login.
 api.interceptors.request.use((config) => {
-    const token = localStorage.getItem("delua_token");
-    if (token) config.headers.Authorization = `Bearer ${token}`;
-    return config;
+    const token = localStorage.getItem("delua_token"); // armazena o token de autentificação devolvido pelo backend
+
+    if (token) config.headers.Authorization = `Bearer ${token}`; // permite que o backend identifique quem está realizando a requisição e validar
+    return config; // devolve a configuração após modificar a config
 })
 
 // Transforma qualquer erro do Axios em uma frase para mostrar na tela.
