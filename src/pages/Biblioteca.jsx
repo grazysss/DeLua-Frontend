@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import api, { mensagemDeErro } from "../api.js";
-import CartaoConteudo from "../componentes/CartaoConteudo.jsx";
+import CartaoConteudo from "../components/CartaoConteudo.jsx";
 
 const TIPOS = [
     ["", "Tudo"],

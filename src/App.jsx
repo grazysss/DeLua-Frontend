@@ -1,13 +1,13 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./Layout.jsx";
 import RotaPrivada from "./RotaPrivada.jsx";
-import Biblioteca from "./paginas/Biblioteca.jsx";
-import Cadastro from "./paginas/Cadastro.jsx";
-import ConteudoDetalhe from "./paginas/ConteudoDetalhe.jsx";
-import ConteudoForm from "./paginas/ConteudoForm.jsx";
-import Login from "./paginas/Login.jsx";
-import MeusSalvos from "./paginas/MeusSalvos.jsx";
-import MitoVerdade from "./paginas/MitoVerdade.jsx";
+import Biblioteca from "./pages/Biblioteca.jsx";
+import Cadastro from "./pages/Cadastro.jsx";
+import ConteudoDetalhe from "./pages/ConteudoDetalhe.jsx";
+import ConteudoForm from "./pages/ConteudoForm.jsx";
+import Login from "./pages/Login.jsx";
+import MeusSalvos from "./pages/MeusSalvos.jsx";
+import MitoVerdade from "./pages/MitoVerdade.jsx";
 
 export default function App() {
     return (

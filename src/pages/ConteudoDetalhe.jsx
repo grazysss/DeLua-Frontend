@@ -38,7 +38,7 @@ export default function ConteudoDetalhe() {
                 <p className="suave">Carregando...</p>
             </main>
         );
-        
+
     return (
         <main>
             <p className="tags">
@@ -52,8 +52,7 @@ export default function ConteudoDetalhe() {
                     <a
                         href={conteudo.url_externo}
                         target="_blank"
-                        rel="noopener 
-noreferrer"
+                        rel="noopenernoreferrer"
                     >
                         Abrir o material
                     </a>
