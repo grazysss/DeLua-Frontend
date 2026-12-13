@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext.jsx";
+// import logo from "../public/img/logo.png"
 
 const itens = [
     ["/", "Início"], // rota, texto exibido no menu
@@ -23,7 +24,7 @@ export default function Layout() {
         <>
             <header className="cabecalho">
                 <Link to="/">
-                    <img src="/img/logo.png" alt="DeLua" height="40" />
+                    <img src="../public/img/logo.png" alt="DeLua" height="40" />
                 </Link>
 
                 <nav>
