@@ -18,6 +18,7 @@ export default function Cadastro() {
     const navegar = useNavigate();
     const mudar = (e) =>
         setCampos({ ...campos, [e.target.name]: e.target.value });
+    
     async function enviar(evento) {
         evento.preventDefault();
         setErro("");
