@@ -8,7 +8,7 @@ import ConteudoForm from "./pages/ConteudoForm.jsx";
 import Login from "./pages/Login.jsx";
 import MeusSalvos from "./pages/MeusSalvos.jsx";
 import MitoVerdade from "./pages/MitoVerdade.jsx";
-// import OndeBuscarAjuda from "./pages/OndeBuscarAjuda.jsx";
+import OndeBuscarAjuda from "./pages/OndeBuscarAjuda.jsx";
 
 export default function App() {
     return (
@@ -31,7 +31,7 @@ export default function App() {
                 <Route path="/biblioteca" element={<Biblioteca />} />
                 <Route path="/biblioteca/:id" element={<ConteudoDetalhe />} />
                 <Route path="/mito-verdade" element={<MitoVerdade />} />
-                <Route path="/onde-buscar-ajuda" element={<OndeBuscarAjuda />} />
+                <Route path="/ajuda" element={<OndeBuscarAjuda />} />
 
                 {/* só com login */}
                 <Route element={<RotaPrivada />}>
