@@ -12,6 +12,16 @@
     --texto-claro: #f1eefbef;
 }
 
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.conteudo {
+    flex: 1;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -96,6 +106,8 @@ main {
 .botao-contorno {
     background: transparent;
     border: 1px solid var(--verde);
+    text-decoration: none;
+    color: var(--verde);
 }
 
 .chip {
@@ -161,9 +173,6 @@ textarea {
 .rodape {
     background: #fff;
     padding: 24px 48px;
-    flex-direction: column;
-    min-height: 10vh;
-    flex: 1;
     border-top: 1px solid #eee;
 }
 
@@ -176,4 +185,44 @@ textarea {
     gap: 8px;
     flex-wrap: wrap;
     align-items: center;
+}
+
+.cadastro {
+    max-width: 1500px;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.img-log {
+    position: relative;
+}
+
+.img-log img {
+    width: 650px;
+}
+
+.cadastro-form {
+    margin: 58px 125px;
+    width: 450px;
+}
+
+.login {
+    max-width: 1500px;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.img-log {
+    position: relative;
+}
+
+.img-log img {
+    width: 650px;
+}
+
+.login-form {
+    margin: 138px 125px;
+    width: 450px;
 }
