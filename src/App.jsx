@@ -1,11 +1,12 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./Layout.jsx";
 import RotaPrivada from "./RotaPrivada.jsx";
-import Biblioteca from "./pages/Biblioteca.jsx";
 import Cadastro from "./pages/Cadastro.jsx";
+import Login from "./pages/Login.jsx";
+import Inicio from "./pages/Inicio.jsx";
+import Biblioteca from "./pages/Biblioteca.jsx";
 import ConteudoDetalhe from "./pages/ConteudoDetalhe.jsx";
 import ConteudoForm from "./pages/ConteudoForm.jsx";
-import Login from "./pages/Login.jsx";
 import MeusSalvos from "./pages/MeusSalvos.jsx";
 import MitoVerdade from "./pages/MitoVerdade.jsx";
 import OndeBuscarAjuda from "./pages/OndeBuscarAjuda.jsx";
@@ -18,12 +19,7 @@ export default function App() {
                 <Route
                     index
                     element={
-                        <main>
-                            <h1>DeLua</h1>
-                            <p className="suave">
-                                Página inicial: veja a tabela das demais telas.
-                            </p>
-                        </main>
+                        <Inicio />
                     }
                 />
 
@@ -61,7 +57,6 @@ export default function App() {
                     }
                 />
             </Route>
-            
         </Routes>
     );
 }
