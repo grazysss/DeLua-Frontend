@@ -32,6 +32,7 @@ export default function App() {
                 <Route path="/biblioteca/:id" element={<ConteudoDetalhe />} />
                 <Route path="/mito-verdade" element={<MitoVerdade />} />
                 <Route path="/ajuda" element={<OndeBuscarAjuda />} />
+                <Route path="/dados-sociais" element={<DadosSociais />} />
 
                 {/* só com login */}
                 <Route element={<RotaPrivada />}>
