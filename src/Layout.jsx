@@ -65,7 +65,10 @@ export default function Layout() {
                 )} 
             </header>
 
-            <Outlet />
+            <div className="conteudo">
+                <Outlet />
+            </div>
+            
 
             <footer className="rodape">
                 <strong>DeLua</strong>

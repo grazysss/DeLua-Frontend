@@ -1,5 +1,5 @@
 :root {
-    --lilas: #8f7bf0;
+    --lilas: #8f68f9;
     --lilas-escuro: #5b47c8;
     --lilas-claro: #b39ddb;
     --lilas-campo: #e4e0f7;
@@ -9,6 +9,7 @@
     --fundo: #fafafa;
     --texto: #1f1b2e;
     --texto-suave: #6b6580;
+    --texto-claro: #f1eefbef;
 }
 
 * {
@@ -31,13 +32,14 @@ a {
     align-items: center;
     gap: 24px;
     padding: 16px 48px;
-    background: linear-gradient(90deg, var(--lilas), var(--verde));
+    height: 68px;
+    background: linear-gradient(70deg, var(--lilas), var(--verde));
 }
 
 .cabecalho a {
-    color: var(--texto);
+    color: var(--texto-claro);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .cabecalho nav {
@@ -51,11 +53,12 @@ a {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(-lilas-claro);
+    background: var(--lilas-claro);
     display: grid;
     place-items: center;
-    font-weight: 700;
-    color: var(--texto);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--texto-claro);
     border: 0;
     cursor: pointer;
 }
@@ -158,6 +161,9 @@ textarea {
 .rodape {
     background: #fff;
     padding: 24px 48px;
+    flex-direction: column;
+    min-height: 10vh;
+    flex: 1;
     border-top: 1px solid #eee;
 }
 

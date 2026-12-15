@@ -9,6 +9,7 @@ import Login from "./pages/Login.jsx";
 import MeusSalvos from "./pages/MeusSalvos.jsx";
 import MitoVerdade from "./pages/MitoVerdade.jsx";
 import OndeBuscarAjuda from "./pages/OndeBuscarAjuda.jsx";
+import DadosSociais from "./pages/DadosSociais.jsx";
 
 export default function App() {
     return (
