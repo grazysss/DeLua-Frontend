@@ -11,6 +11,7 @@ import MeusSalvos from "./pages/MeusSalvos.jsx";
 import MitoVerdade from "./pages/MitoVerdade.jsx";
 import OndeBuscarAjuda from "./pages/OndeBuscarAjuda.jsx";
 import DadosSociais from "./pages/DadosSociais.jsx";
+import Sobre from "./pages/Sobre.jsx";
 
 export default function App() {
     return (
@@ -30,6 +31,7 @@ export default function App() {
                 <Route path="/mito-verdade" element={<MitoVerdade />} />
                 <Route path="/ajuda" element={<OndeBuscarAjuda />} />
                 <Route path="/dados-sociais" element={<DadosSociais />} />
+                <Route path="/sobre" element={<Sobre />} />
 
                 {/* só com login */}
                 <Route element={<RotaPrivada />}>
