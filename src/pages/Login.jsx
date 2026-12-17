@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import api, { mensagemDeErro } from "../api.js";
 import { useAuth } from "../AuthContext.jsx";
 import Campo from "../components/Campo.jsx";
-import molieres from "../../public/img/molieres.jpg"
 
 export default function Login() {
     const [campos, setCampos] = useState({ identificador: "", senha: "" });
@@ -28,7 +27,7 @@ export default function Login() {
     return (
         <main className="login">
             <div className="img-log">
-                <img src="public/img/molieres.jpg" alt="ilustração feminista" />
+                <img src="/img/molieres.jpg" alt="ilustração feminista" />
             </div>
             <div className="login-form">
 

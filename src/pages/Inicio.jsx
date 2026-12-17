@@ -7,7 +7,7 @@ export default function Inicio() {
         <main className="inicio">
             <div className="banner-img">
                 <img
-                    src="public/img/banner_bemvindo.png"
+                    src="/img/banner_bemvindo.png"
                     alt="Banner - Bem Vinda!"
                 />
             </div>
