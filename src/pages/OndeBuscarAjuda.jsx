@@ -104,42 +104,44 @@ export default function OndeBuscarAjuda() {
     }
 
     return (
-        <main>
-            <h1>Onde Buscar Ajuda?</h1>
-            <p>Situações encontradas: {situacoes.length}</p>
-            <p>Servicos encontrados: {servicos.length}</p>
+        <main className="ajuda">
+            <div className="ajuda-banner">
+                <div className="ajuda-banner-conteudo">
+                    <h1>Onde buscar ajuda</h1>
+                    <p>Contatos, vídeos e profissionais para quando você precisar.</p>
+                </div>
+            </div>
 
-            <section>
+            <div className="ajuda-conteudo">
+
+            <section className="ajuda-secao">
                 <h2>Em situação de risco?</h2>
-                {numerosEmergencia.map((n) => (
-                    <article key={n.numero}>
-                        <h3>{n.numero}</h3>
-                        <p>{n.nome}</p>
-                    </article>
-                ))}
+                <div className="ajuda-numeros">
+                    {numerosEmergencia.map((n) => (
+                        <article key={n.numero} className="ajuda-numero">
+                            <h3>{n.numero}</h3>
+                            <p>{n.nome}</p>
+                        </article>
+                    ))}
+                </div>
             </section>
 
-            <section>
+            <section className="ajuda-secao">
                 <h2>Situações que precisam de atenção</h2>
-                <p>
+                <p className="ajuda-intro">
                     Conheça algumas situações, entenda seus direitos e encontre
                     orientações para buscar apoio.
                 </p>
 
-                {situacoes.map((situacao) => (
-                    <article key={situacao.id}>
-                        <header>
-                            <h2>{situacao.titulo}</h2>
-                        </header>
+                <div className="ajuda-situacoes">
+                    {situacoes.map((situacao) => (
+                        <article key={situacao.id} className="ajuda-situacao">
+                            <h3>{situacao.titulo}</h3>
 
-                        <section>
-                            <h3>Orientações</h3>
+                            <h4>Orientações</h4>
                             <p>{situacao.orientacao}</p>
-                        </section>
 
-                        <section>
-                            <h3>Onde encontrar apoio?</h3>
-
+                            <h4>Onde encontrar apoio?</h4>
                             {situacao.servicos.length > 0 ? (
                                 <ul>
                                     {situacao.servicos.map((servico) => (
@@ -149,34 +151,36 @@ export default function OndeBuscarAjuda() {
                             ) : (
                                 <p>Não há serviços disponíveis ainda.</p>
                             )}
-                        </section>
-                    </article>
-                ))}
+                        </article>
+                    ))}
+                </div>
             </section>
 
-            <section>
+            <section className="ajuda-secao">
                 <h2>Quer ajudar a causa?</h2>
 
-                <p>
-                    Faça parte da rede de profissionais que desejam contribuir
-                    para uma sociedade mais acolhedora.
-                </p>
+                <div className="ajuda-ajudar">
+                    <p>
+                        Faça parte da rede de profissionais que desejam contribuir
+                        para uma sociedade mais acolhedora.
+                    </p>
 
-                <button type="button" onClick={abrirFormulario}>
-                    Quero ajudar a causa
-                </button>
+                    <button type="button" className="botao" onClick={abrirFormulario}>
+                        Quero ajudar a causa
+                    </button>
+                </div>
             </section>
 
             {formularioAberto && (
-                <section>
+                <section className="ajuda-secao">
                     <h2>Formulário de inscrição profissional</h2>
 
-                    <p>
+                    <p className="ajuda-intro">
                         Preencha seus dados para participar da rede de
                         profissionais colaboradores do DeLua.
                     </p>
 
-                    <form onSubmit={enviarInscricao}>
+                    <form onSubmit={enviarInscricao} className="ajuda-form">
                         <div>
                             <label htmlFor="profissao">Profissão:</label>
                             <input
@@ -209,16 +213,18 @@ export default function OndeBuscarAjuda() {
 
                         <div>
                             <label htmlFor="modalidade">Modalidade:</label>
-                            <input
-                                id="modalidade"
-                                name="modalidade"
-                                type="text"
-                                value={camposProfissional.modalidade}
-                                onChange={mudarCampo}
-                                minLength={2}
-                                maxLength={20}
-                                required
-                            />
+                        <select
+                            id="modalidade"
+                            name="modalidade"
+                            value={camposProfissional.modalidade}
+                            onChange={mudarCampo}
+                            required
+                            >
+                                <option value="">Escolha uma opção</option>
+                                <option value="Online">Online</option>
+                                <option value="Presencial">Presencial</option>
+                                <option value="Online e presencial">Online e presencial</option>
+                        </select>
                         </div>
 
                         <div>
@@ -229,6 +235,7 @@ export default function OndeBuscarAjuda() {
                                 id="disponibilidade"
                                 name="disponibilidade"
                                 type="text"
+                                placeholder="Ex.: terças e quintas, à tarde" 
                                 value={camposProfissional.disponibilidade}
                                 onChange={mudarCampo}
                                 maxLength={160}
@@ -241,6 +248,7 @@ export default function OndeBuscarAjuda() {
                                 id="contato"
                                 name="contato"
                                 type="text"
+                                placeholder="E-mail ou telefone profissional" 
                                 value={camposProfissional.contato}
                                 onChange={mudarCampo}
                                 minLength={3}
@@ -249,14 +257,15 @@ export default function OndeBuscarAjuda() {
                             />
                         </div>
 
-                        <button type="submit" disabled={enviando}>
+                        <button type="submit" className="botao" disabled={enviando}>
                             {enviando ? "Enviando..." : "Enviar inscrição"}
                         </button>
                     </form>
 
-                    {erroFormulario && <p>{erroFormulario}</p>}
+                    {erroFormulario && <p className="erro" role="alert">{erroFormulario}</p>}
                 </section>
             )}
+            </div>
         </main>
     );
 }
