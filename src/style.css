@@ -231,46 +231,60 @@ textarea {
 }
 
 /* Inicio.jsx */
-.inicio {
+/* .inicio {
     max-width: 1440px;
     display: flex;
-    margin: 0;
-    padding: 0;
-}
+} */
 
 .banner-img {
     width: 100%;
-    margin-bottom: 0;
+}
+
+.banner-img img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .inicio {
     display: flex;
     flex-direction: column;
+    width: 100%;
+    max-width: 1440px;
+    
+    margin: 0;
+    padding: 0;
 }
 
 .inicio-conteudo {
+    width: 100%;
     max-width: 1040px;
+    padding: 0 24px 64px;
     margin: 0 auto;
-    padding: 0 75px 64px;
 }
 
 .aviso {
     display: flex;
-    margin-top: 18px;
+    align-items: center;
     justify-content: space-between;
-    width: 850px;
-    height: 50px;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    min-height: 50px;
+    height: auto;
+    padding: 12px 18px;
+    margin-top: 18px;
     border-radius: 9px;
     background-color: #db3f37e7;
 }
 
 .aviso p {
-    margin: 14px 0 0 18px;
-    color: #FFFF;
+    margin: 0;
+    color: #fff;
 }
 
 .aviso .link {
-    margin: 14px 18px 0;
+    margin: 0;
     color: #ffffffc5;
 }
 
@@ -279,23 +293,26 @@ textarea {
 }
 
 .sugestoes {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sugestoes a {
+    display: block;
+    text-decoration: none;
+    color: var(--texto-claro);
+    font-weight: 600;
+    font-size: 17px;
 }
 
 .sugestoes div {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 425px;
-    height: 90px;
-}
-
-.sugestoes a {
-    text-decoration: none;
-    color: var(--texto-claro);
-    font-weight: 600;
-    font-size: 17px;
+    width: 100%;
+    min-height: 90px;
+    padding: 16px;
+    text-align: center;
 }
 
 .op1 {
@@ -315,8 +332,8 @@ textarea {
 }
 
 .filt {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .filt div {
@@ -324,8 +341,10 @@ textarea {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 425px;
-    height: 180px;
+    width: 100%;
+    min-height: 180px;
+    padding: 16px;
+    text-align: center;
 }
 
 .filt h3, a {
@@ -351,7 +370,254 @@ textarea {
     text-align: center;
 }
 
-/* Sobre */
+/* Responsividade da página inicial */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .inicio-conteudo {
+        padding: 0 20px 48px;
+    }
+
+    .aviso {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sugestoes div {
+        min-height: 100px;
+    }
+
+    .filt div {
+        min-height: 160px;
+    }
+
+    .filt h3 {
+        font-size: 21px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    .inicio-conteudo {
+        padding: 0 16px 40px;
+    }
+
+    .aviso {
+        padding: 14px;
+    }
+
+    .aviso p {
+        line-height: 1.5;
+    }
+
+    .pags {
+        margin-top: 24px;
+    }
+
+    .sugestoes {
+        grid-template-columns: 1fr;
+    }
+
+    .sugestoes div {
+        min-height: 75px;
+    }
+
+    .filt {
+        grid-template-columns: 1fr;
+    }
+
+    .filt div {
+        min-height: 140px;
+    }
+
+    .filt h3 {
+        font-size: 20px;
+    }
+
+    .filt p {
+        width: 180px;
+    }
+}
+
+/* OndeBuscarAjuda.jsx */
+.ajuda {                         
+    max-width: none;
+    padding: 0;
+}
+
+.ajuda-banner {                   
+    background: #907cf0;
+    color: #fff;
+}
+
+.ajuda-banner-conteudo {          
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 110px 24px;
+}
+
+.ajuda-banner h1 {                
+    font-size: 64px;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.ajuda-banner p {                 
+    font-size: 26px;
+    margin: 8px 0 0;
+}
+
+.ajuda-conteudo {                 
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+}
+
+.ajuda-secao {                    
+    margin-bottom: 48px;
+}
+
+.ajuda-secao h2 {                
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0 0 20px;
+}
+
+.ajuda-numeros {                  
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.ajuda-numero {                   
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.ajuda-numero h3 {                
+    color: var(--alerta);
+    font-size: 36px;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.ajuda-numero p {                 
+    font-weight: 600;
+    margin: 4px 0 0;
+}
+
+@media (max-width: 900px) {      
+    .ajuda-numeros {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.ajuda-intro {                    
+    color: var(--texto-suave);
+    margin: -8px 0 20px;
+}
+
+.ajuda-situacoes {                
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.ajuda-situacao {                 
+    background: #fff;
+    border-radius: 8px;
+    border-left: 10px solid var(--verde);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 20px 24px;
+}
+
+.ajuda-situacao h3 {             
+    color: var(--lilas-escuro);
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.ajuda-situacao h4 {              
+    font-size: 16px;
+    margin: 16px 0 4px;
+}
+
+.ajuda-situacao p,
+.ajuda-situacao ul {              
+    line-height: 1.5;
+    margin: 0;
+}
+
+.ajuda-situacao ul {             
+    padding-left: 20px;
+}
+
+@media (max-width: 900px) {      
+    .ajuda-situacoes {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.ajuda-ajudar {                   
+    background: #fff;
+    border-radius: 8px;
+    border-left: 10px solid var(--verde);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.ajuda-ajudar p {                 
+    flex: 1;
+    min-width: 260px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.ajuda-form {                     
+    background: #fff;
+    border-radius: 8px;
+    border-left: 10px solid var(--verde);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 24px 32px 32px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 24px;
+}
+
+.ajuda-form input,
+.ajuda-form select {              
+    background: var(--lilas-campo);
+    height: 52px;
+    font-family: inherit;        
+}
+
+.ajuda-form label {              
+    margin-top: 12px;
+}
+
+.ajuda-form button {              
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 20px;
+}
+
+@media (max-width: 700px) {      
+    .ajuda-form {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}
+
+/* Sobre.jsx */
 .sobre {
     max-width: none;
     padding: 0;
@@ -557,180 +823,3 @@ textarea {
     }
 }
 
-/* Onde buscar ajuda */
-.ajuda {                         
-    max-width: none;
-    padding: 0;
-}
-
-.ajuda-banner {                   
-    background: #907cf0;
-    color: #fff;
-}
-
-.ajuda-banner-conteudo {          
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 110px 24px;
-}
-
-.ajuda-banner h1 {                
-    font-size: 64px;
-    line-height: 1.1;
-    margin: 0;
-}
-
-.ajuda-banner p {                 
-    font-size: 26px;
-    margin: 8px 0 0;
-}
-
-.ajuda-conteudo {                 
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 48px 24px 64px;
-}
-
-.ajuda-secao {                    
-    margin-bottom: 48px;
-}
-
-.ajuda-secao h2 {                
-    font-size: 30px;
-    font-weight: 600;
-    margin: 0 0 20px;
-}
-
-.ajuda-numeros {                  
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 20px;
-}
-
-.ajuda-numero {                   
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    padding: 20px 12px;
-    text-align: center;
-}
-
-.ajuda-numero h3 {                
-    color: var(--alerta);
-    font-size: 36px;
-    line-height: 1.1;
-    margin: 0;
-}
-
-.ajuda-numero p {                 
-    font-weight: 600;
-    margin: 4px 0 0;
-}
-
-@media (max-width: 900px) {      
-    .ajuda-numeros {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-.ajuda-intro {                    
-    color: var(--texto-suave);
-    margin: -8px 0 20px;
-}
-
-.ajuda-situacoes {                
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.ajuda-situacao {                 
-    background: #fff;
-    border-radius: 8px;
-    border-left: 10px solid var(--verde);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    padding: 20px 24px;
-}
-
-.ajuda-situacao h3 {             
-    color: var(--lilas-escuro);
-    font-size: 22px;
-    margin: 0 0 8px;
-}
-
-.ajuda-situacao h4 {              
-    font-size: 16px;
-    margin: 16px 0 4px;
-}
-
-.ajuda-situacao p,
-.ajuda-situacao ul {              
-    line-height: 1.5;
-    margin: 0;
-}
-
-.ajuda-situacao ul {             
-    padding-left: 20px;
-}
-
-@media (max-width: 900px) {      
-    .ajuda-situacoes {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-.ajuda-ajudar {                   
-    background: #fff;
-    border-radius: 8px;
-    border-left: 10px solid var(--verde);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    padding: 24px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-}
-
-.ajuda-ajudar p {                 
-    flex: 1;
-    min-width: 260px;
-    line-height: 1.5;
-    margin: 0;
-}
-
-.ajuda-form {                     
-    background: #fff;
-    border-radius: 8px;
-    border-left: 10px solid var(--verde);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    padding: 24px 32px 32px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 4px 24px;
-}
-
-.ajuda-form input,
-.ajuda-form select {              
-    background: var(--lilas-campo);
-    height: 52px;
-    font-family: inherit;        
-}
-
-.ajuda-form label {              
-    margin-top: 12px;
-}
-
-.ajuda-form button {              
-    grid-column: 1 / -1;
-    justify-self: start;
-    margin-top: 20px;
-}
-
-@media (max-width: 700px) {      
-    .ajuda-form {
-        grid-template-columns: 1fr;
-        padding: 20px;
-    }
-}
