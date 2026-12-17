@@ -33,7 +33,7 @@ export default function Login() {
 
                 <h1>
                     Entre no{" "}
-                    <span style={{ color: "var(--lilas-escuro)" }}>DeLua</span>
+                    <span style={{ color: "var(--lilas)" }}>DeLua</span>
                 </h1>
                 <form onSubmit={enviar}>
                     <Campo
