@@ -115,7 +115,7 @@ export default function OndeBuscarAjuda() {
             <div className="ajuda-conteudo">
 
             <section className="ajuda-secao">
-                <h2>Em situação de risco?</h2>
+                <h3>Em situação de risco?</h3>
                 <div className="ajuda-numeros">
                     {numerosEmergencia.map((n) => (
                         <article key={n.numero} className="ajuda-numero">
@@ -127,7 +127,7 @@ export default function OndeBuscarAjuda() {
             </section>
 
             <section className="ajuda-secao">
-                <h2>Situações que precisam de atenção</h2>
+                <h3>Situações que precisam de atenção</h3>
                 <p className="ajuda-intro">
                     Conheça algumas situações, entenda seus direitos e encontre
                     orientações para buscar apoio.
@@ -157,7 +157,7 @@ export default function OndeBuscarAjuda() {
             </section>
 
             <section className="ajuda-secao">
-                <h2>Quer ajudar a causa?</h2>
+                <h3>Quer ajudar a causa?</h3>
 
                 <div className="ajuda-ajudar">
                     <p>

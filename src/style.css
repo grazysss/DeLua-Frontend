@@ -450,12 +450,12 @@ textarea {
 .sobre .identidade-card {
     padding: 24px 36px;
     margin-bottom: 32px;
-    border-left: 70px solid var(--verde);
+    border-left: 10px solid var(--verde);
 }
 
 .sobre .invertido {
     border-left: 0;
-    border-right: 70px solid var(--verde);
+    border-right: 10px solid var(--verde);
 }
 
 .sobre .paleta,
@@ -561,6 +561,7 @@ textarea {
 .ajuda {                         
     max-width: none;
     padding: 0;
+    line-height: 1.6;
 }
 
 .ajuda-banner {                   
@@ -595,7 +596,7 @@ textarea {
     margin-bottom: 48px;
 }
 
-.ajuda-secao h2 {                
+.ajuda-secao h3 {                
     font-size: 30px;
     font-weight: 600;
     margin: 0 0 20px;
