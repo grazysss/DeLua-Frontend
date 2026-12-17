@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import api, { mensagemDeErro } from "../api.js";
 import CartaoConteudo from "../components/CartaoConteudo.jsx";
 
@@ -20,12 +21,13 @@ const TEMAS = [
 
 export default function Biblioteca() {
     const [tipo, setTipo] = useState("");
-    const [tema, setTema] = useState("");
+    const [searchParams] = useSearchParams();
+    const [tema, setTema] = useState(searchParams.get("tema") || "");
     const [busca, setBusca] = useState("");
     const [buscaAtual, setBuscaAtual] = useState("");
     const [conteudos, setConteudos] = useState([]);
     const [erro, setErro] = useState("");
-    
+
     // espera 300 ms depois de a pessoa parar de digitar antes de buscar
     useEffect(() => {
         const espera = setTimeout(() => setBuscaAtual(busca.trim()), 300);
@@ -45,7 +47,7 @@ export default function Biblioteca() {
     useEffect(() => {
         carregar();
     }, [carregar]);
-    
+
     return (
         <main>
             <h1>Biblioteca</h1>
