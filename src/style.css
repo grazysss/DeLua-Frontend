@@ -443,6 +443,7 @@ textarea {
 .ajuda {                         
     max-width: none;
     padding: 0;
+    
 }
 
 .ajuda-banner {                   
@@ -509,11 +510,6 @@ textarea {
     margin: 4px 0 0;
 }
 
-@media (max-width: 900px) {      
-    .ajuda-numeros {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
 
 .ajuda-intro {                    
     color: var(--texto-suave);
@@ -823,7 +819,6 @@ textarea {
     }
 }
 
-<<<<<<< HEAD
 /* Onde buscar ajuda */
 .ajuda {                         
     max-width: none;
@@ -839,34 +834,34 @@ textarea {
 .ajuda-banner-conteudo {          
     max-width: 1240px;
     margin: 0 auto;
-    padding: 110px 24px;
+    padding: 50px 24px;
 }
 
 .ajuda-banner h1 {                
-    font-size: 64px;
-    line-height: 1.1;
-    margin: 0;
+    font-size: 34px;
+    line-height: 1.3;
+    margin: 0; 
 }
 
 .ajuda-banner p {                 
-    font-size: 26px;
-    margin: 8px 0 0;
+    font-size: 18px;
+    margin: 6px 0 0;
 }
 
 .ajuda-conteudo {                 
     max-width: 1240px;
     margin: 0 auto;
-    padding: 48px 24px 64px;
+    padding: 40px 24px 64px;
 }
 
 .ajuda-secao {                    
-    margin-bottom: 48px;
+    margin-bottom: 40px;
 }
 
 .ajuda-secao h3 {                
-    font-size: 30px;
+    font-size: 24px;
     font-weight: 600;
-    margin: 0 0 20px;
+    margin: 0 0 16px;
 }
 
 .ajuda-numeros {                  
@@ -879,13 +874,16 @@ textarea {
     background: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    padding: 20px 12px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;       
+    justify-content: center;      
     text-align: center;
 }
 
 .ajuda-numero h3 {                
     color: var(--alerta);
-    font-size: 36px;
+    font-size: 30px;
     line-height: 1.1;
     margin: 0;
 }
@@ -908,7 +906,7 @@ textarea {
 
 .ajuda-situacoes {                
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
     gap: 20px;
 }
 
@@ -922,7 +920,7 @@ textarea {
 
 .ajuda-situacao h3 {             
     color: var(--lilas-escuro);
-    font-size: 22px;
+    font-size: 20px;
     margin: 0 0 8px;
 }
 
@@ -953,7 +951,7 @@ textarea {
     border-radius: 8px;
     border-left: 10px solid var(--verde);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    padding: 24px;
+    padding: 20px 24px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -973,7 +971,7 @@ textarea {
     border-radius: 8px;
     border-left: 10px solid var(--verde);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    padding: 24px 32px 32px;
+    padding: 20px 24px 24px;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 4px 24px;
@@ -1002,5 +1000,4 @@ textarea {
         padding: 20px;
     }
 }
-=======
->>>>>>> fde97bad34c458e60105899146941982b398d3e1
+
