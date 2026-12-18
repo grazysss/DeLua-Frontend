@@ -2297,4 +2297,183 @@ summary,
         transition: none !important;
         scroll-behavior: auto !important;
     }
+}/* MitoVerdade.jsx */
+.mito {
+    max-width: none;
+    padding: 0 0 64px;
+}
+
+.mito-banner {
+    background: #907cf0;
+    color: #fff;
+}
+
+.mito-banner > div {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 48px 24px 94px;
+    text-align: center;
+}
+
+.mito-banner h1 {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.3;
+}
+
+.mito-banner p {
+    text-wrap: balance;
+    margin: 8px auto 0;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.mito .cartao {
+    position: relative;
+    max-width: 760px;
+    width: calc(100% - 48px);
+    margin: -46px auto 0;
+    padding: 32px;
+    border-radius: 16px;
+    border-top: 5px solid var(--verde);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.mito-info,
+.mito-opcoes {
+    gap: 16px;
+}
+
+.mito-info {
+    justify-content: space-between;
+    color: var(--texto-suave);
+    font-size: 15px;
+}
+
+.mito-info .tema {
+    padding: 7px 16px;
+    border-radius: 20px;
+    background: var(--lilas-campo);
+    color: var(--lilas-escuro);
+    font-weight: 600;
+}
+
+.mito-info span[aria-hidden] {
+    color: var(--amarelo);
+}
+
+.mito h2 {
+    text-align: left;
+    margin: 32px 0;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.mito-opcoes {
+    justify-content: center;
+}
+
+.mito-opcoes .botao {
+    flex: 1;
+    max-width: 200px;
+}
+
+.mito-opcoes .botao:first-child {
+    background: var(--lilas);
+    color: white;
+}
+
+.mito-opcoes span {
+    margin-right: 4px;
+}
+
+.mito .botao:hover {
+    filter: brightness(.95);
+}
+
+.mito-opcoes .botao:first-child:hover {
+    background: var(--lilas-escuro);
+    filter: none;
+}
+
+.mito .botao:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.mito-resultado {
+    border-top: 1px solid var(--lilas-campo);
+    text-align: left;
+    line-height: 1.6;
+}
+
+.mito-resultado h3 {
+    margin: 22px 0 12px;
+    padding: 10px 16px;
+    border-radius: 12px;
+}
+
+.mito-resultado .ok {
+    background: #e3faf3;
+}
+
+.mito-resultado .erro {
+    background: #fff0f3;
+}
+
+.mito-resultado p {
+    margin: 8px 0;
+}
+
+.mito-resultado h4 {
+    margin: 18px 0 4px;
+    color: var(--lilas-escuro);
+}
+
+.mito-resultado ul {
+    padding-left: 20px;
+    margin: 0;
+    color: var(--texto-suave);
+}
+
+.mito-resultado button {
+    display: block;
+    margin: 24px auto 0;
+}
+
+@media (max-width: 768px) {
+    .mito-banner > div {
+        padding: 36px 20px 72px;
+    }
+
+    .mito-banner h1 {
+        font-size: 28px;
+    }
+
+    .mito-banner p {
+        font-size: 16px;
+    }
+
+    .mito .cartao {
+        width: calc(100% - 40px);
+        margin-top: -36px;
+        padding: 20px;
+    }
+
+    .mito h2 {
+        font-size: 21px;
+        margin: 24px 0;
+    }
+
+    .mito-info,
+    .mito-opcoes {
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .mito-opcoes .botao {
+        padding: 12px 4px;
+    }
 }
