@@ -1966,3 +1966,97 @@ textarea {
         box-shadow: 15px 10px var(--amarelo);
     }
 }
+
+/* Layout.jsx: menu lateral (celular) */
+.cabecalho-hamburguer,
+.menu-lateral-topo,
+.menu-fundo {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .cabecalho {
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .cabecalho-hamburguer,
+    .menu-lateral-fechar {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--texto-claro);
+        cursor: pointer;
+    }
+
+    .cabecalho-entrar,
+    .cabecalho .menu-perfil {
+        margin-left: auto;
+    }
+
+    .cabecalho .menu-lateral {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 100;
+        width: min(300px, 85vw);
+        flex: none;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 4px;
+        padding: 16px;
+        overflow-y: auto;
+        background: linear-gradient(180deg, var(--lilas), var(--lilas-escuro));
+        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.2);
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.28s ease, visibility 0s linear 0.28s;
+    }
+
+    .cabecalho .menu-lateral.aberto {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.28s ease;
+    }
+
+    .menu-lateral-topo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .cabecalho .menu-lateral a {
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-size: 1.05rem;
+    }
+
+    .cabecalho .menu-lateral a:hover,
+    .cabecalho .menu-lateral a.ativo {
+        background: rgba(255, 255, 255, 0.18);
+    }
+
+    .menu-fundo {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(31, 27, 46, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+    }
+
+    .menu-fundo.aberto {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.28s ease;
+    }
+}

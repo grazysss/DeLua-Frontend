@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext.jsx";
 import MenuPerfil from "./components/MenuPerfil.jsx"; 
@@ -14,6 +16,23 @@ const itens = [
 export default function Layout() {
     const { usuario, sair } = useAuth();
     const navegar = useNavigate();
+    const [menuAberto, setMenuAberto] = useState(false);
+
+    // menu aberto: Esc fecha, a página de trás não rola e, se a tela crescer, ele fecha
+    useEffect(() => {
+        if (!menuAberto) return;
+        const aoTeclar = (e) => e.key === "Escape" && setMenuAberto(false);
+        const telaGrande = window.matchMedia("(min-width: 901px)");
+        const aoCrescer = (e) => e.matches && setMenuAberto(false);
+        document.addEventListener("keydown", aoTeclar);
+        telaGrande.addEventListener("change", aoCrescer);
+        document.body.style.overflow = "hidden";
+        return () => {
+            document.removeEventListener("keydown", aoTeclar);
+            telaGrande.removeEventListener("change", aoCrescer);
+            document.body.style.overflow = "";
+        };
+    }, [menuAberto]);
 
     function aoSair() { 
         sair();
@@ -23,11 +42,37 @@ export default function Layout() {
     return (
         <>
             <header className="cabecalho">
+                <button
+                    type="button"
+                    className="cabecalho-hamburguer"
+                    aria-label="Abrir menu"
+                    aria-expanded={menuAberto}
+                    aria-controls="menu-lateral"
+                    onClick={() => setMenuAberto(true)}
+                >
+                    <Menu size={26} aria-hidden="true" />
+                </button>
+
                 <Link to="/">
                     <img src="/img/logo.png" alt="DeLua" height="40" />
                 </Link>
 
-                <nav>
+                <nav
+                    id="menu-lateral"
+                    className={"menu-lateral" + (menuAberto ? " aberto" : "")}
+                    onClick={() => setMenuAberto(false)}
+                >
+                    <div className="menu-lateral-topo">
+                        <img src="/img/logo.png" alt="DeLua" height="40" />
+                        <button
+                            type="button"
+                            className="menu-lateral-fechar"
+                            aria-label="Fechar menu"
+                        >
+                            <X size={26} aria-hidden="true" />
+                        </button>
+                    </div>
+
                     {itens.map(([caminho, texto]) => (
                         <NavLink
                             key={caminho}
@@ -46,8 +91,14 @@ export default function Layout() {
                 {usuario ? (
                     <MenuPerfil />
                 ) : (
-                    <Link to="/login">Entrar</Link>
+                    <Link to="/login" className="cabecalho-entrar">Entrar</Link>
                 )} 
+
+                <div
+                    className={"menu-fundo" + (menuAberto ? " aberto" : "")}
+                    onClick={() => setMenuAberto(false)}
+                    aria-hidden="true"
+                />
             </header>
 
             <div className="conteudo">

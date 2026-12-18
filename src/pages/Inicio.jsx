@@ -72,7 +72,7 @@ export default function Inicio() {
                     </section>
 
                     <section>
-                        <h3>O que você quer encontrar?</h3>
+                        <h3>Explore por tema</h3>
                         <div className="filt">
                             <div className="op1">
                                 <h3>RAÇA</h3>
@@ -112,7 +112,7 @@ export default function Inicio() {
 
                     <section>
                         <div className="quiz">
-                            <h3>Sabia que temos um quiz interativo no DeLua? um Mito ou Verdade!!!</h3>
+                            <h3>Sabia que temos um quiz interativo no DeLua? o Mito ou Verdade!!!</h3>
                             <NavLink to="/mito-verdade"><p>JOGUE AGORA</p></NavLink>
                         </div>
                     </section>
