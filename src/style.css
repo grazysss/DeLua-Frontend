@@ -1907,3 +1907,34 @@ textarea {
         gap: 20px;
     }
 }
+
+.biblioteca-banner-conteudo,
+.dados-banner-conteudo,
+.ajuda-banner-conteudo {
+    position: relative;
+}
+
+.biblioteca-banner-conteudo::after,
+.dados-banner-conteudo::after,
+.ajuda-banner-conteudo::after {
+    content: "";
+    position: absolute;
+    right: 90px;
+    bottom: -5px; 
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    box-shadow: 25px 15px var(--amarelo);
+    transform: rotate(25deg);
+}
+
+@media (max-width: 768px) {
+    .biblioteca-banner-conteudo::after,
+    .dados-banner-conteudo::after,
+    .ajuda-banner-conteudo::after {
+        width: 60px;
+        height: 60px;
+        right: 50px;
+        box-shadow: 15px 10px var(--amarelo);
+    }
+}
