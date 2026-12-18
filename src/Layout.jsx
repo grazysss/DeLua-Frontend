@@ -40,12 +40,6 @@ export default function Layout() {
                             {texto}
                         </NavLink>
                     ))}
-
-                    {usuario?.perfil === "admin" && (
-                        <NavLink to="/admin/conteudos/novo">
-                            Novo conteúdo
-                        </NavLink>
-                    )}
                 </nav>
 
                 {/* se o usuário existir, exibe os dados; se não,  vai exibir o link "Entrar"*/}

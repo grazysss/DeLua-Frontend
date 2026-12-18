@@ -109,6 +109,13 @@ export default function Inicio() {
                             </p>
                         )}
                     </section>
+
+                    <section>
+                        <div className="quiz">
+                            <h3>Sabia que temos um quiz interativo no DeLua? um Mito ou Verdade!!!</h3>
+                            <NavLink to="/mito-verdade"><p>JOGUE AGORA</p></NavLink>
+                        </div>
+                    </section>
                 </div>
             </div>
         </main>

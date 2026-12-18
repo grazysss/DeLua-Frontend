@@ -83,7 +83,7 @@ export default function MitoVerdade() {
                                     <a
                                         href={f.url}
                                         target="_blank"
-                                        rel="noopenernoreferrer"
+                                        rel="noopener noreferrer"
                                     >
                                         {f.titulo}
                                     </a>

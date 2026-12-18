@@ -347,7 +347,7 @@ textarea {
     text-align: center;
 }
 
-.filt h3, a {
+.filt h3, .filt a {
     margin: 0;
     color: var(--texto-claro);
     text-decoration: none;
@@ -369,6 +369,34 @@ textarea {
     margin-top: 4px;
     text-align: center;
 }
+
+.quiz {
+    text-align: center;
+    border: 1px solid #907cf0;
+    border-radius: 12px;
+    width: 700px;
+    margin: 24px auto 0;
+}
+
+.quiz h3 {
+    margin-bottom: 8px;
+}
+
+.quiz p {
+    margin: 0 auto 24px;
+    padding: 4px;
+    background-color: #59ebc3;
+    width: 170px;
+    height: 32px;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.quiz a {
+    text-decoration: none;
+    color: #1f1b2e;
+}
+
 
 /* Responsividade da página inicial */
 
