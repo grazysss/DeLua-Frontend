@@ -41,8 +41,6 @@ export default function Layout() {
                         </NavLink>
                     ))}
 
-                    {usuario && <NavLink to="/salvos">Meus salvos</NavLink>}
-
                     {usuario?.perfil === "admin" && (
                         <NavLink to="/admin/conteudos/novo">
                             Novo conteúdo
