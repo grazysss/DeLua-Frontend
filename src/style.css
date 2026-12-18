@@ -2060,3 +2060,48 @@ textarea {
         transition: opacity 0.28s ease;
     }
 }
+
+
+/* Login.jsx e Cadastro.jsx: telas menores */
+@media (max-width: 1400px) {
+    .img-log {
+        flex: 0 1 650px;
+        min-width: 0;
+    }
+
+    .img-log img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .login-form,
+    .cadastro-form {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+        margin-left: clamp(24px, 6vw, 125px);
+        margin-right: clamp(24px, 6vw, 125px);
+    }
+}
+
+@media (max-width: 768px) {
+    .login,
+    .cadastro {
+        flex-direction: column;
+    }
+
+    .img-log {
+        flex: none;
+        height: 180px;
+    }
+
+    .login-form,
+    .cadastro-form {
+        flex: none;
+        width: 100%;
+        margin: 0;
+        padding: 28px 20px 48px;
+    }
+}
