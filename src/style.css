@@ -2105,3 +2105,196 @@ textarea {
         padding: 28px 20px 48px;
     }
 }
+
+
+/* ===== Animações e interações ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+@keyframes subir {
+    from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes descer {
+    from { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes crescer {
+    from { width: 0; }
+}
+
+@keyframes pulso {
+    50% { transform: scale(1.35); }
+}
+
+/* entrada das páginas e dos cartões */
+main {
+    animation: subir 0.45s ease backwards;
+}
+
+.cartao-conteudo,
+.dados-cartao,
+.ajuda-situacao,
+.ajuda-numero,
+.ajuda-material,
+.sobre .valor-card,
+.sobre .equipe-grid li {
+    animation: subir 0.5s ease backwards;
+}
+
+.menu-perfil-cartao {
+    animation: descer 0.2s ease;
+}
+
+.dados-barra {
+    animation: crescer 0.9s ease-out 0.2s backwards;
+}
+
+.chip.ativo svg {
+    animation: pulso 0.35s ease;
+}
+
+/* transições suaves */
+.botao,
+.chip,
+.avatar,
+.carrossel-seta,
+.cartao-conteudo,
+.dados-cartao,
+.ajuda-situacao,
+.ajuda-numero,
+.sobre .valor-card,
+.sobre .equipe-grid li,
+.sugestoes div,
+.filt div,
+.filt p,
+.form-conteudo-cancelar {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+input,
+select,
+textarea {
+    transition: box-shadow 0.2s ease, outline-color 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    box-shadow: 0 0 0 3px rgba(118, 92, 228, 0.25);
+}
+
+.cartao-capa {
+    overflow: hidden;
+}
+
+.cartao-capa img {
+    transition: transform 0.4s ease;
+}
+
+/* mãozinha nos itens clicáveis */
+button:not(:disabled),
+select,
+summary,
+.sugestoes a,
+.filt a {
+    cursor: pointer;
+}
+
+/* efeitos de passar o mouse (só em telas com mouse) */
+@media (hover: hover) {
+    .botao:hover,
+    .chip:not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .botao:active,
+    .chip:active {
+        transform: translateY(0) scale(0.97);
+        box-shadow: none;
+    }
+
+    .avatar:hover {
+        transform: scale(1.08);
+    }
+
+    .carrossel-seta:hover {
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .carrossel-seta:active {
+        transform: translateY(-50%) scale(0.95);
+    }
+
+    .cartao-conteudo:hover,
+    .dados-cartao:hover,
+    .ajuda-situacao:hover,
+    .ajuda-numero:hover,
+    .sobre .valor-card:hover,
+    .sobre .equipe-grid li:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.13);
+    }
+
+    .cartao-conteudo:hover .cartao-capa img {
+        transform: scale(1.06);
+    }
+
+    .sugestoes a:hover div,
+    .filt a:hover,
+    .filt div:hover {
+        position: relative;
+        z-index: 1;
+    }
+
+    .sugestoes a:hover div,
+    .filt div:hover {
+        transform: scale(1.03);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .filt a:hover p {
+        transform: scale(1.06);
+    }
+}
+
+/* menu do topo no computador: sublinhado que cresce */
+@media (min-width: 901px) {
+    .cabecalho .menu-lateral > a {
+        padding: 4px 0;
+        background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 2px;
+        transition: background-size 0.3s ease;
+    }
+
+    .cabecalho .menu-lateral > a:hover,
+    .cabecalho .menu-lateral > a.ativo {
+        background-size: 100% 2px;
+    }
+}
+
+.cabecalho .menu-lateral > a {
+    transition: background-color 0.2s ease, background-size 0.3s ease;
+}
+
+.aviso .link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s ease;
+}
+
+.aviso .link:hover {
+    opacity: 0.8;
+}
+
+/* quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
