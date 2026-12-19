@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Briefcase, Home, ShieldAlert } from "lucide-react";
 import api, { mensagemDeErro } from "../api.js";
 
 // 2024 teve 366 dias (ano bissexto): usado para transformar totais do ano em "por dia".
@@ -7,7 +8,6 @@ const DIAS_NO_ANO = 366;
 
 // A frase de conclusão de cada comparação e o grupo que fica em destaque.
 // Sem "destaque", fica em destaque o grupo com o maior número.
-// (Textos sugeridos: passar pela revisão da equipe.)
 const MENSAGENS = {
     "Taxa de participação no mercado de trabalho": {
         titulo: "Mulheres participam menos do mercado de trabalho",
@@ -38,13 +38,28 @@ const MENSAGENS = {
     },
 };
 
+// Gráficos de cada seção, na ordem em que aparecem.
+const GRAFICOS_TRABALHO = [
+    "Rendimento habitual médio mensal",
+    "Taxa de participação no mercado de trabalho",
+    "Mulheres ocupadas com carteira assinada",
+    "Ocupação em tempo parcial",
+    "Subutilização da força de trabalho",
+];
+const GRAFICOS_DOMESTICO = [
+    "Horas semanais de trabalho doméstico e de cuidados",
+    "Realização de trabalho doméstico não remunerado",
+    "Trabalho doméstico remunerado",
+];
+
 // Indicadores de violência que viram "por dia".
 const VIOLENCIA_POR_DIA = [
-    ["Registros de stalking contra mulheres", "registros de perseguição (stalking)"],
-    ["Registros de violência psicológica contra mulheres", "registros de violência psicológica"],
-    ["Tentativas de feminicídio", "tentativas de feminicídio"],
-    ["Vítimas de feminicídio", "feminicídios"],
+    ["Registros de stalking contra mulheres", "registros de perseguição (stalking) por dia"],
+    ["Registros de violência psicológica contra mulheres", "registros de violência psicológica por dia"],
+    ["Tentativas de feminicídio", "tentativas de feminicídio por dia"],
+    ["Vítimas de feminicídio", "feminicídios por dia"],
 ];
+const NEGRAS_FEMINICIDIO = "Mulheres negras entre as vítimas de feminicídio";
 
 const numero = (v, casas = 1) => Number(v).toLocaleString("pt-BR", { maximumFractionDigits: casas });
 
@@ -56,10 +71,12 @@ function formatar(valor, unidade) {
     return numero(valor, 0);
 }
 
-// "Ipea · 2024", com link quando houver.
+const anosDe = (indicador) => [...new Set(indicador.valores.map((v) => v.ano))].join(", ");
+
+// "Fonte: Ipea, 2024", com link quando houver.
 function Fonte({ indicador }) {
-    const anos = [...new Set(indicador.valores.map((v) => v.ano))].join(", ");
     const nome = indicador.instituicao || indicador.fonte;
+    const anos = anosDe(indicador);
     return (
         <p className="dados-fonte">
             Fonte:{" "}
@@ -70,8 +87,62 @@ function Fonte({ indicador }) {
             ) : (
                 nome
             )}
-            {anos && ` · ${anos}`}
+            {anos && `, ${anos}`}
         </p>
+    );
+}
+
+// Cartão lilás com o número grande (a conclusão da seção).
+function Destaque({ numero, texto, detalhe }) {
+    return (
+        <article className="dados-cartao dados-cartao-destaque">
+            <p className="dados-numero">{numero}</p>
+            <p className="dados-texto">{texto}</p>
+            <p className="dados-fonte">{detalhe}</p>
+        </article>
+    );
+}
+
+// Cartão com as barras de um indicador.
+function Comparacao({ indicador }) {
+    const msg = MENSAGENS[indicador.nome] || {};
+    const ordenados = [...indicador.valores].sort((a, b) => b.valor - a.valor);
+    const maximo = Number(ordenados[0].valor) || 1;
+    const destaque = msg.destaque || ordenados[0].recorte;
+    return (
+        <article className="dados-cartao">
+            <h3>{msg.titulo || indicador.nome}</h3>
+            <p className="dados-subtitulo">
+                {indicador.nome}, {anosDe(indicador)}
+            </p>
+            <ul className="dados-barras">
+                {ordenados.map((v) => (
+                    <li key={v.id} className={v.recorte === destaque ? "dados-em-destaque" : ""}>
+                        <span>{v.recorte || v.ano}</span>
+                        <div className="dados-barra-fundo" aria-hidden="true">
+                            <div className="dados-barra" style={{ width: `${(Number(v.valor) / maximo) * 100}%` }} />
+                        </div>
+                        <strong className="dados-barra-valor">{formatar(v.valor, indicador.unidade)}</strong>
+                    </li>
+                ))}
+            </ul>
+            <Fonte indicador={indicador} />
+        </article>
+    );
+}
+
+// Título de cada seção, com ícone.
+function TituloSecao({ id, icone: Icone, cor, titulo, subtitulo }) {
+    return (
+        <div className="dados-titulo-secao">
+            <span className={`dados-icone dados-icone-${cor}`} aria-hidden="true">
+                <Icone size={22} />
+            </span>
+            <div>
+                <h2 id={id}>{titulo}</h2>
+                <p>{subtitulo}</p>
+            </div>
+        </div>
     );
 }
 
@@ -105,70 +176,71 @@ export default function DadosSociais() {
         const v = recorte ? ind.valores.find((x) => x.recorte === recorte) : ind.valores[0];
         return v ? Number(v.valor) : null;
     };
-    const instituicaoDe = (nome) => porNome(nome)?.instituicao || porNome(nome)?.fonte || "";
+    const fonteCurta = (nome) => {
+        const ind = porNome(nome);
+        if (!ind) return "";
+        return `${ind.instituicao || ind.fonte}, ${anosDe(ind)}`;
+    };
+    // só os gráficos que existem no banco e têm mais de um valor
+    const graficos = (nomes) => nomes.map(porNome).filter((i) => i && i.valores.length > 1);
 
-    // ---- 1. destaques: a conclusão primeiro (cada um só aparece se os dados existirem) ----
-    const destaques = [];
-    const feminicidios = valorDe("Vítimas de feminicídio");
-    if (feminicidios) {
-        destaques.push({
-            numero: `${Math.round(feminicidios / DIAS_NO_ANO)} por dia`,
-            texto: "mulheres foram vítimas de feminicídio em 2024",
-            detalhe: `${numero(feminicidios, 0)} no ano · ${instituicaoDe("Vítimas de feminicídio")}`,
-        });
-    }
+    // ---- seção 1: trabalho ----
     const rendaM = valorDe("Rendimento habitual médio mensal", "Mulheres");
     const rendaH = valorDe("Rendimento habitual médio mensal", "Homens");
-    if (rendaM && rendaH) {
-        destaques.push({
-            numero: `${Math.round(((rendaH - rendaM) / rendaH) * 100)}% menos`,
-            texto: "é quanto as mulheres ganham em relação aos homens",
-            detalhe: `${formatar(rendaM, "R$")} contra ${formatar(rendaH, "R$")} · ${instituicaoDe("Rendimento habitual médio mensal")}`,
-        });
-    }
+    const graficosTrabalho = graficos(GRAFICOS_TRABALHO);
+
+    // ---- seção 2: trabalho doméstico ----
     const horasM = valorDe("Horas semanais de trabalho doméstico e de cuidados", "Mulheres");
     const horasH = valorDe("Horas semanais de trabalho doméstico e de cuidados", "Homens");
-    if (horasM && horasH) {
-        const vezes = horasM / horasH;
-        destaques.push({
-            numero: vezes >= 1.95 ? "O dobro" : vezes >= 1.7 ? "Quase o dobro" : `${numero(vezes)} vezes`,
-            texto: "de horas em trabalho doméstico e de cuidados para as mulheres",
-            detalhe: `${numero(horasM)} h contra ${numero(horasH)} h por semana · ${instituicaoDe("Horas semanais de trabalho doméstico e de cuidados")}`,
-        });
-    }
-    const negras = valorDe("Mulheres negras entre as vítimas de feminicídio");
-    if (negras) {
-        destaques.push({
-            numero: `${Math.round(negras / 10)} em cada 10`,
-            texto: "vítimas de feminicídio eram mulheres negras",
-            detalhe: `${numero(negras)}% · ${instituicaoDe("Mulheres negras entre as vítimas de feminicídio")}`,
-        });
-    }
+    const vezes = horasM && horasH ? horasM / horasH : null;
+    const graficosDomestico = graficos(GRAFICOS_DOMESTICO);
 
-    // ---- 2. comparações: indicadores com vários grupos ----
-    const comparacoes = indicadores.filter((i) => i.valores.length > 1);
-
-    // ---- 3. violência por dia ----
+    // ---- seção 3: violência ----
+    const feminicidios = valorDe("Vítimas de feminicídio");
+    const negras = valorDe(NEGRAS_FEMINICIDIO);
     const violencia = VIOLENCIA_POR_DIA.map(([nome, texto]) => ({ nome, texto, total: valorDe(nome) })).filter(
         (v) => v.total
     );
     const fonteViolencia = violencia.length ? porNome(violencia[0].nome) : null;
 
-    // ---- 4. os outros números (valor único, fora dos destaques e da violência) ----
+    // ---- indicadores que não entraram em nenhuma seção ----
     const usados = new Set([
+        ...GRAFICOS_TRABALHO,
+        ...GRAFICOS_DOMESTICO,
         ...VIOLENCIA_POR_DIA.map(([n]) => n),
-        "Mulheres negras entre as vítimas de feminicídio",
+        NEGRAS_FEMINICIDIO,
     ]);
-    const outros = indicadores.filter((i) => i.valores.length === 1 && !usados.has(i.nome));
+    const outros = indicadores.filter((i) => !usados.has(i.nome));
+
+    const temTrabalho = (rendaM && rendaH) || graficosTrabalho.length > 0;
+    const temDomestico = vezes || graficosDomestico.length > 0;
+    const temViolencia = feminicidios || negras || violencia.length > 0;
 
     return (
         <main className="dados">
             <div className="dados-banner">
                 <div className="dados-banner-conteudo">
                     <h1>Dados Sociais</h1>
-                    <p>Indicadores e estatísticas para entender a realidade de perto.</p>
+                    <p>
+                        Indicadores e estatísticas para entender a realidade de perto, organizados por tema.
+                    </p>
                 </div>
             </div>
+
+            {indicadores.length > 0 && (
+                <nav className="dados-ir" aria-label="Seções da página">
+                    <div className="dados-ir-conteudo">
+                        <span>Ir para:</span>
+                        {temTrabalho && <a href="#trabalho">Mulher no mundo do trabalho</a>}
+                        {temDomestico && (
+                            <a href="#domestico" className="dados-ir-verde">
+                                Trabalho doméstico e cuidados
+                            </a>
+                        )}
+                        {temViolencia && <a href="#violencia">Violência e feminicídio</a>}
+                    </div>
+                </nav>
+            )}
 
             <div className="dados-conteudo">
                 {carregando && <p className="suave">Carregando...</p>}
@@ -177,110 +249,134 @@ export default function DadosSociais() {
                     <p className="suave">Nenhum indicador cadastrado.</p>
                 )}
 
-                {destaques.length > 0 && (
+                {temTrabalho && (
                     <section className="dados-secao">
-                        <h2>O que os dados mostram</h2>
-                        <div className="dados-destaques">
-                            {destaques.map((d) => (
-                                <article key={d.texto} className="dados-cartao">
-                                    <p className="dados-numero">{d.numero}</p>
-                                    <p className="dados-texto">{d.texto}</p>
-                                    <p className="dados-fonte">{d.detalhe}</p>
-                                </article>
+                        <TituloSecao
+                            id="trabalho"
+                            icone={Briefcase}
+                            cor="lilas"
+                            titulo="Mulher no mundo do trabalho"
+                            subtitulo="Renda, emprego e as diferenças entre mulheres negras e brancas."
+                        />
+                        <div className="dados-grade dados-grade-3">
+                            {rendaM && rendaH && (
+                                <Destaque
+                                    numero={`${Math.round(((rendaH - rendaM) / rendaH) * 100)}% menos`}
+                                    texto="é quanto as mulheres ganham em relação aos homens"
+                                    detalhe={`${formatar(rendaM, "R$")} contra ${formatar(rendaH, "R$")} · ${fonteCurta("Rendimento habitual médio mensal")}`}
+                                />
+                            )}
+                            {graficosTrabalho.map((i) => (
+                                <Comparacao key={i.id} indicador={i} />
                             ))}
                         </div>
                     </section>
                 )}
 
-                {comparacoes.length > 0 && (
+                {temDomestico && (
                     <section className="dados-secao">
-                        <h2>Comparações</h2>
-                        <div className="dados-comparacoes">
-                            {comparacoes.map((i) => {
-                                const msg = MENSAGENS[i.nome] || {};
-                                const ordenados = [...i.valores].sort((a, b) => b.valor - a.valor);
-                                const maximo = Number(ordenados[0].valor) || 1;
-                                const destaque = msg.destaque || ordenados[0].recorte;
-                                const anos = [...new Set(i.valores.map((v) => v.ano))].join(", ");
-                                return (
-                                    <article key={i.id} className="dados-cartao">
-                                        <h3>{msg.titulo || i.nome}</h3>
-                                        <p className="dados-subtitulo">
-                                            {i.nome}, {anos}
-                                        </p>
-                                        <ul className="dados-barras">
-                                            {ordenados.map((v) => {
-                                                const ehDestaque = v.recorte === destaque;
-                                                return (
-                                                    <li key={v.id} className={ehDestaque ? "dados-em-destaque" : ""}>
-                                                        <span className="dados-barra-rotulo">{v.recorte || v.ano}</span>
-                                                        <div className="dados-barra-fundo" aria-hidden="true">
-                                                            <div
-                                                                className="dados-barra"
-                                                                style={{ width: `${(Number(v.valor) / maximo) * 100}%` }}
-                                                            />
-                                                        </div>
-                                                        <strong className="dados-barra-valor">{formatar(v.valor, i.unidade)}</strong>
-                                                    </li>
-                                                );
-                                            })}
-                                        </ul>
-                                        <Fonte indicador={i} />
-                                    </article>
-                                );
-                            })}
+                        <TituloSecao
+                            id="domestico"
+                            icone={Home}
+                            cor="verde"
+                            titulo="Trabalho doméstico e de cuidados"
+                            subtitulo="Quem cuida da casa e das pessoas, com e sem salário."
+                        />
+                        <div className="dados-grade dados-grade-2">
+                            {vezes && (
+                                <Destaque
+                                    numero={vezes >= 1.95 ? "O dobro" : vezes >= 1.7 ? "Quase o dobro" : `${numero(vezes)} vezes`}
+                                    texto="de horas em trabalho doméstico e de cuidados para as mulheres"
+                                    detalhe={`${numero(horasM)} h contra ${numero(horasH)} h por semana · ${fonteCurta("Horas semanais de trabalho doméstico e de cuidados")}`}
+                                />
+                            )}
+                            {graficosDomestico.map((i) => (
+                                <Comparacao key={i.id} indicador={i} />
+                            ))}
                         </div>
                     </section>
                 )}
 
-                {violencia.length > 0 && (
+                {temViolencia && (
                     <section className="dados-secao">
-                        <h2>A violência no dia a dia</h2>
-                        <div className="dados-cartao">
-                            <div className="dados-por-dia">
-                                {violencia.map((v) => (
-                                    <div key={v.nome}>
-                                        <p className="dados-numero">{numero(Math.round(v.total / DIAS_NO_ANO), 0)}</p>
-                                        <p className="dados-texto">{v.texto} por dia</p>
-                                        <p className="dados-total">{numero(v.total, 0)} no ano</p>
+                        <TituloSecao
+                            id="violencia"
+                            icone={ShieldAlert}
+                            cor="lilas"
+                            titulo="Violência contra a mulher e feminicídio"
+                            subtitulo="O que os registros policiais de 2024 mostram."
+                        />
+                        <div className="dados-grade dados-grade-2">
+                            {feminicidios && (
+                                <Destaque
+                                    numero={`${Math.round(feminicidios / DIAS_NO_ANO)} por dia`}
+                                    texto="mulheres foram vítimas de feminicídio em 2024"
+                                    detalhe={`${numero(feminicidios, 0)} no ano · ${porNome("Vítimas de feminicídio").instituicao || porNome("Vítimas de feminicídio").fonte}`}
+                                />
+                            )}
+                            {negras && (
+                                <Destaque
+                                    numero={`${Math.round(negras / 10)} em cada 10`}
+                                    texto="vítimas de feminicídio eram mulheres negras"
+                                    detalhe={`${numero(negras)}% · ${porNome(NEGRAS_FEMINICIDIO).instituicao || porNome(NEGRAS_FEMINICIDIO).fonte}`}
+                                />
+                            )}
+                            {violencia.length > 0 && (
+                                <article className="dados-cartao dados-inteiro">
+                                    <h3>A violência no dia a dia</h3>
+                                    <div className="dados-por-dia">
+                                        {violencia.map((v) => (
+                                            <div key={v.nome}>
+                                                <p className="dados-numero">{numero(Math.round(v.total / DIAS_NO_ANO), 0)}</p>
+                                                <p className="dados-texto">{v.texto}</p>
+                                                <p className="dados-total">{numero(v.total, 0)} no ano</p>
+                                            </div>
+                                        ))}
                                     </div>
-                                ))}
-                            </div>
-                            {fonteViolencia && (
-                                <p className="dados-fonte">
-                                    Totais de 2024 divididos por {DIAS_NO_ANO} dias · Fonte:{" "}
-                                    {fonteViolencia.fonte_url ? (
-                                        <a href={fonteViolencia.fonte_url} target="_blank" rel="noopener noreferrer">
-                                            {fonteViolencia.fonte}
-                                        </a>
-                                    ) : (
-                                        fonteViolencia.fonte
+                                    {fonteViolencia && (
+                                        <p className="dados-fonte">
+                                            Totais de 2024 divididos por {DIAS_NO_ANO} dias · Fonte:{" "}
+                                            {fonteViolencia.fonte_url ? (
+                                                <a href={fonteViolencia.fonte_url} target="_blank" rel="noopener noreferrer">
+                                                    {fonteViolencia.fonte}
+                                                </a>
+                                            ) : (
+                                                fonteViolencia.fonte
+                                            )}
+                                        </p>
                                     )}
-                                </p>
+                                </article>
                             )}
                         </div>
                     </section>
                 )}
 
+                {/* indicadores cadastrados que ainda não têm seção (ex.: política) */}
                 {outros.length > 0 && (
                     <section className="dados-secao">
-                        <h2>Outros números</h2>
-                        <div className="dados-destaques">
-                            {outros.map((i) => (
-                                <article key={i.id} className="dados-cartao">
-                                    <p className="dados-numero">{formatar(i.valores[0].valor, i.unidade)}</p>
-                                    <p className="dados-texto">{i.nome}</p>
-                                    <Fonte indicador={i} />
-                                </article>
-                            ))}
+                        <h2 className="dados-outros-titulo">Outros números</h2>
+                        <div className="dados-grade dados-grade-3">
+                            {outros.map((i) =>
+                                i.valores.length > 1 ? (
+                                    <Comparacao key={i.id} indicador={i} />
+                                ) : (
+                                    <article key={i.id} className="dados-cartao">
+                                        <p className="dados-numero dados-numero-medio">
+                                            {formatar(i.valores[0].valor, i.unidade)}
+                                        </p>
+                                        <p className="dados-texto">{i.nome}</p>
+                                        <Fonte indicador={i} />
+                                    </article>
+                                ),
+                            )}
                         </div>
                     </section>
                 )}
 
                 {!carregando && indicadores.length > 0 && (
                     <section className="dados-secao">
-                        <h2>O que isso significa?</h2>
                         <div className="dados-cartao dados-significa">
+                            <h3>O que isso significa?</h3>
                             <p>
                                 Os números mostram que as desigualdades de gênero e raça aparecem no trabalho,
                                 na renda, na política e na violência. Na Biblioteca, você encontra livros,
